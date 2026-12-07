@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server"
+import { unauthorizedIfSignedOut } from "@/lib/session"
 
 export const dynamic = "force-dynamic"
 export const revalidate = 0
@@ -23,6 +24,9 @@ function makeChunk() {
  * inflate the measured throughput far above the real link capacity.
  */
 export async function GET(request: NextRequest) {
+  const denied = await unauthorizedIfSignedOut()
+  if (denied) return denied
+
   const requested = Number(request.nextUrl.searchParams.get("bytes") ?? 0)
   const totalBytes = Number.isFinite(requested) && requested > 0 ? Math.min(requested, MAX_BYTES) : 32 * 1024 * 1024
 
