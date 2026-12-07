@@ -77,7 +77,7 @@ export function ManualUsageForm() {
 
           <div className="flex flex-col gap-2">
             <Label htmlFor="usage-conn">Connection</Label>
-            <Select value={connectionType} onValueChange={setConnectionType}>
+            <Select value={connectionType} onValueChange={(value) => { if (value) setConnectionType(value) }}>
               <SelectTrigger id="usage-conn">
                 <SelectValue />
               </SelectTrigger>
