@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server"
+import { unauthorizedIfSignedOut } from "@/lib/session"
 
 export const dynamic = "force-dynamic"
 export const revalidate = 0
@@ -11,6 +12,10 @@ export const revalidate = 0
  * server-side buffering, is the bottleneck.
  */
 export async function POST(request: NextRequest) {
+  const denied = await unauthorizedIfSignedOut()
+  if (denied) return denied
+
+  const MAX_BYTES = 512 * 1024 * 1024
   let received = 0
 
   const body = request.body
@@ -21,6 +26,9 @@ export async function POST(request: NextRequest) {
         const { done, value } = await reader.read()
         if (done) break
         received += value?.byteLength ?? 0
+        if (received > MAX_BYTES) {
+          return Response.json({ error: "Upload too large" }, { status: 413 })
+        }
       }
     } catch {
       // Client aborted mid-stream once its budget elapsed. Still report bytes.

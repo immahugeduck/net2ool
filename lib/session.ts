@@ -14,3 +14,12 @@ export async function getUserId() {
   if (!session?.user) throw new Error("Unauthorized")
   return session.user.id
 }
+
+/** For Route Handlers. Returns a 401 response when nobody is signed in. */
+export async function unauthorizedIfSignedOut() {
+  const session = await getSession()
+  if (!session?.user) {
+    return Response.json({ error: "Unauthorized" }, { status: 401 })
+  }
+  return null
+}

@@ -1,8 +1,13 @@
+import { unauthorizedIfSignedOut } from "@/lib/session"
+
 export const dynamic = "force-dynamic"
 export const revalidate = 0
 
 /** Smallest possible response so the round trip measures latency, not transfer. */
 export async function GET() {
+  const denied = await unauthorizedIfSignedOut()
+  if (denied) return denied
+
   return new Response(null, {
     status: 204,
     headers: {
