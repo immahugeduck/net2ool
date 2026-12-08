@@ -160,7 +160,7 @@ export function SpeedTestPanel({
             Tag this run as
           </Label>
           <div className="flex items-center gap-2">
-            <Select value={connType} onValueChange={(v) => setConnType(v as ConnectionType)} disabled={running}>
+            <Select value={connType} onValueChange={(v) => { if (v) setConnType(v as ConnectionType) }} disabled={running}>
               <SelectTrigger id="conn-type" className="flex-1">
                 <span className="flex items-center gap-2">
                   <TypeIcon className="size-4 text-muted-foreground" aria-hidden="true" />

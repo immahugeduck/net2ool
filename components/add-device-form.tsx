@@ -76,7 +76,7 @@ export function AddDeviceForm() {
             </div>
             <div className="flex flex-col gap-2">
               <Label htmlFor="dev-type">Type</Label>
-              <Select value={deviceType} onValueChange={setDeviceType}>
+              <Select value={deviceType} onValueChange={(value) => { if (value) setDeviceType(value) }}>
                 <SelectTrigger id="dev-type">
                   <SelectValue />
                 </SelectTrigger>
